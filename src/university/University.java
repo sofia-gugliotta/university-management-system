@@ -132,8 +132,9 @@ public class University {
 	 * @param studentID id of the student
 	 * @param courseCode id of the course
 	 */
+	private boolean[][] attendance = new boolean[1000][50];
 	public void register(int studentID, int courseCode){
-		//TODO: to be implemented
+		attendance[studentID-10000][courseCode-10] = true;
 	}
 	
 	/**
@@ -146,8 +147,13 @@ public class University {
 	 * @return list of attendees separated by "\n"
 	 */
 	public String listAttendees(int courseCode){
-		//TODO: to be implemented
-		return null;
+		String result = "";
+		for (int i = 0; i < 1000; i++) {
+			if (attendance[i][courseCode-10]) {
+				result += student(i+10000) + '\n';
+			}
+		}
+		return result;
 	}
 
 	/**
@@ -162,8 +168,13 @@ public class University {
 	 * @return the list of courses the student is registered for
 	 */
 	public String studyPlan(int studentID){
-		//TODO: to be implemented
-		return null;
+		String AttendedCourses = "";
+		for (int i = 0; i < 50; i++){
+			if (attendance[studentID-10000][i]){
+				AttendedCourses += course(i+10) + '\n';
+			}
+		}
+		return AttendedCourses;
 	}
 
 // R5
