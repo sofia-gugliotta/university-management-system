@@ -185,8 +185,16 @@ public class University {
 	 * @param courseID	course code 
 	 * @param grade		grade ( 0-30)
 	 */
+	private int[][] GradesAttendance = new int[1000][50];
+	{
+		for (int i = 0; i < 1000; i++) {
+        	for (int j = 0; j < 50; j++) {
+            	GradesAttendance[i][j] = -1;
+			}
+        }
+    }
 	public void exam(int studentId, int courseID, int grade) {
-		
+		GradesAttendance[studentId-10000][courseID-10] = grade;
 	}
 
 	/**
@@ -202,7 +210,22 @@ public class University {
 	 * @return the average grade formatted as a string.
 	 */
 	public String studentAvg(int studentId) {
-		return null;
+		int SumGrades = 0;
+		int ExamCount = 0;
+		for (int i = 0; i < 50; i++){
+			if (GradesAttendance[studentId-10000][i] != -1) {
+				SumGrades += GradesAttendance[studentId-10000][i];
+				ExamCount++;
+			}
+		}
+		
+		if (ExamCount >= 1){
+			double avg = (double) SumGrades/ExamCount;
+			return "Student " + studentId + " : " + String.format("%.1f", avg);
+		}
+		else {
+			return "Student " + studentId + "hasn't taken any exams";
+		}
 	}
 	
 	/**
@@ -217,7 +240,24 @@ public class University {
 	 * @return the course average formatted as a string
 	 */
 	public String courseAvg(int courseId) {
-		return null;
+		int SumStudentGrades = 0;
+		int NumStudents = 0;
+		for (int i = 0; i < 1000; i++) {
+			if (GradesAttendance[i][courseId-10] != -1) {
+				SumStudentGrades += GradesAttendance[i][courseId-10];
+				NumStudents++;
+			}
+		}
+
+		String title = courses[courseId - 10].split(",")[1];
+
+		if (NumStudents >= 1) {
+			double avg = (double) SumStudentGrades/NumStudents;
+			return "The average for the course " + title + " is: " + String.format("%.1f", avg);
+		}
+		else {
+			return  "No student has taken the exam in " + title;
+		}
 	}
 	
 
