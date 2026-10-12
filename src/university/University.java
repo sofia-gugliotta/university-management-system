@@ -61,13 +61,16 @@ public class University {
 	 * 
 	 * @return unique ID of the newly enrolled student
 	 */
-	private int id = 10000;
+	private int IdStudent = 10000;
 	private String first;
 	private String last;
+	private String[] students = new String[1000];
 	public int enroll(String first, String last){
 		this.first = first;
 		this.last = last;
-		return id++;
+		int id = IdStudent++;
+		students[id-10000] = id + " " + first + " " + last;
+		return id;
 	}
 	
 	/**
@@ -79,7 +82,7 @@ public class University {
 	 * @return information about the student
 	 */
 	public String student(int id){
-		return id + " " + first + " " + last;
+		return students[id-10000];
 	}
 	
 // R3
