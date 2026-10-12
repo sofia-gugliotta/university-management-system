@@ -15,12 +15,14 @@ public class University {
 	 * @param name name of the university
 	 */
 	private String name;
-	private String first;
-	private String last;
+	private String RectorFirst;
+	private String RectorLast;
+
 	public University(String name){
 		// Example of logging
 		// logger.info("Creating extended university object");
 		this.name = name;
+
 	}
 	
 	/**
@@ -39,8 +41,8 @@ public class University {
 	 * @param last	last name of the rector
 	 */
 	public void setRector(String first, String last){
-		this.first = first;
-		this.last = last;
+		RectorFirst = first;
+		RectorLast = last;
 	}
 	
 	/**
@@ -49,7 +51,7 @@ public class University {
 	 * @return name of the rector
 	 */
 	public String getRector(){
-		return first + " " + last;
+		return RectorFirst + " " + RectorLast;
 	}
 	
 // R2
