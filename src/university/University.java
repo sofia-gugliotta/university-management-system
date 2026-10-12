@@ -61,9 +61,13 @@ public class University {
 	 * 
 	 * @return unique ID of the newly enrolled student
 	 */
+	private int id = 10000;
+	private String first;
+	private String last;
 	public int enroll(String first, String last){
-		//TODO: to be implemented
-		return -1;
+		this.first = first;
+		this.last = last;
+		return id++;
 	}
 	
 	/**
@@ -75,8 +79,7 @@ public class University {
 	 * @return information about the student
 	 */
 	public String student(int id){
-		//TODO: to be implemented
-		return null;
+		return id + " " + first + " " + last;
 	}
 	
 // R3
