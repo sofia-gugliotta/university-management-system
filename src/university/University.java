@@ -14,10 +14,13 @@ public class University {
 	 * Constructor
 	 * @param name name of the university
 	 */
+	private String name;
+	private String first;
+	private String last;
 	public University(String name){
 		// Example of logging
 		// logger.info("Creating extended university object");
-		//TODO: to be implemented
+		this.name = name;
 	}
 	
 	/**
@@ -26,8 +29,7 @@ public class University {
 	 * @return name of university
 	 */
 	public String getName(){
-		//TODO: to be implemented
-		return null;
+		return name;
 	}
 	
 	/**
@@ -37,7 +39,8 @@ public class University {
 	 * @param last	last name of the rector
 	 */
 	public void setRector(String first, String last){
-		//TODO: to be implemented
+		this.first = first;
+		this.last = last;
 	}
 	
 	/**
@@ -46,8 +49,7 @@ public class University {
 	 * @return name of the rector
 	 */
 	public String getRector(){
-		//TODO: to be implemented
-		return null;
+		return first + " " + last;
 	}
 	
 // R2
