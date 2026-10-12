@@ -89,9 +89,16 @@ public class University {
 	 * 
 	 * @return the unique code assigned to the course
 	 */
+	private int CourseCode = 10;
+	private String title;
+	private String teacher;
+	private String[] courses = new String[50];
 	public int activate(String title, String teacher){
-		//TODO: to be implemented
-		return -1;
+		this.title = title;
+		this.teacher = teacher;
+		int code = CourseCode++;
+		courses[code-10] = code + "," + title + "," + teacher;
+		return code;
 	}
 	
 	/**
@@ -106,8 +113,7 @@ public class University {
 	 * @return information about the course
 	 */
 	public String course(int code){
-		//TODO: to be implemented
-		return null;
+		return courses[code-10];
 	}
 	
 // R4
