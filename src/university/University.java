@@ -74,6 +74,9 @@ public class University {
 		this.last = last;
 		int id = IdStudent++;
 		students[id-10000] = id + " " + first + " " + last;
+
+		logger.info("New student enrolled: " + id + " " + first + " " + last);
+
 		return id;
 	}
 	
@@ -108,6 +111,9 @@ public class University {
 		this.teacher = teacher;
 		int code = CourseCode++;
 		courses[code-10] = code + "," + title + "," + teacher;
+
+		logger.info("New course activated: " + code + "," + title + "," + teacher);
+
 		return code;
 	}
 	
@@ -135,6 +141,7 @@ public class University {
 	private boolean[][] attendance = new boolean[1000][50];
 	public void register(int studentID, int courseCode){
 		attendance[studentID-10000][courseCode-10] = true;
+		logger.info("Student " + studentID + " signed up for course " + courseCode);
 	}
 	
 	/**
@@ -195,6 +202,8 @@ public class University {
     }
 	public void exam(int studentId, int courseID, int grade) {
 		GradesAttendance[studentId-10000][courseID-10] = grade;
+
+		logger.info("Student " + studentId + " took an exam in course " + courseID + " with grade " + grade);
 	}
 
 	/**
