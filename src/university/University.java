@@ -277,8 +277,80 @@ public class University {
 	 * 
 	 * @return info on the best three students.
 	 */
+	private double[] studentScores = new double[1000];
+
 	public String topThreeStudents() {
-		return null;
+		for (int i = 0; i < 1000; i++) {
+			int enrolledCourses = 0;
+			double sumGrades = 0;
+			double takenExams = 0;
+			for (int j = 0; j < 50; j++) {
+				if (attendance[i][j]) {
+					enrolledCourses++;
+				}
+				if (GradesAttendance[i][j] > 0) {
+					sumGrades += GradesAttendance[i][j];
+					takenExams++;
+				}
+				if (enrolledCourses > 0 && takenExams > 0) {
+					double average = (double) sumGrades / takenExams;
+					double bonus = 10.0 * takenExams / enrolledCourses;
+					studentScores[i] = average + bonus;
+				}
+			}
+		}
+
+		double first = -1;
+		double second = -1;
+		double third = -1;
+		int firstIndex = -1;
+		int secondIndex = -1;
+		int thirdIndex = -1;
+		for (int i = 0; i < 1000; i++) {
+			
+			if (students[i] == null || studentScores[i] <= 0) {
+				continue;
+			}
+
+			if (studentScores[i] > first) {
+				third = second;
+				thirdIndex = secondIndex;
+		
+				second = first;
+				secondIndex = firstIndex;
+		
+				first = studentScores[i];
+				firstIndex = i;
+			}
+			else if (studentScores[i] > second) {
+				third = second;
+				thirdIndex = secondIndex;
+		
+				second = studentScores[i];
+				secondIndex = i;
+			}
+			else if (studentScores[i] > third) {
+				third = studentScores[i];
+				thirdIndex = i;
+			}
+		}
+
+		String result = "";
+
+		if (firstIndex != -1) {
+    		result += students[firstIndex].substring(6) + " : " + String.format("%.1f", first) + "\n";
+		}
+
+		if (secondIndex != -1) {
+    		result += students[secondIndex].substring(6) + " : " + String.format("%.1f", second) + "\n";
+		}
+
+		if (thirdIndex != -1) {
+    		result += students[thirdIndex].substring(6) + " : " + String.format("%.1f", third) + "\n";
+		}
+
+		return result;
+
 	}
 
 // R7
